@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://mariadb:3306/user_management
+    username: root          # BUG: root database account used by the application
+    password: password123
+  jpa:
+    open-in-view: false
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+logging:
+  level:
+    root: DEBUG
+    com.example.orderservice: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql: TRACE
